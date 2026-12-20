@@ -1,0 +1,13 @@
+/* DDHC Studio · regras gerais de hover, foco e preferência por menos movimento (a abertura vive em gate.css) */
+.primarybtn,.softbtn{transition:transform .24s cubic-bezier(.34,1.56,.64,1),filter .2s,background .2s,color .2s,box-shadow .22s}
+.primarybtn:hover{transform:translateY(-2px) scale(1.03)}
+.primarybtn:active{transform:translateY(0) scale(.97)}
+.softbtn:hover{transform:translateY(-2px)}
+.softbtn:active{transform:translateY(0) scale(.97)}
+.mcnt-acts button:hover,.mcnt-chip:hover,.mcnt-pill:hover,.quickdock button:hover,.utility button:hover,.sheetTab:hover{transform:translateY(-2px)}
+#welcome .startActions button{transition:transform .26s cubic-bezier(.34,1.56,.64,1),filter .2s,box-shadow .24s,background .2s}
+#welcome .startActions button:hover{transform:translateY(-3px) scale(1.035)}
+#welcome .startActions button:active{transform:translateY(0) scale(.97)}
+@media(prefers-reduced-motion:reduce){
+ .gate-canvas{display:none}
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0808"><title>DDHC Studio · 0.10</title>
+<style>/* ESTILOS */</style>
+</head>
+<body>
+<dialog id="idea"></dialog><div id="board" aria-label="Área livre de criação"><div id="stage"><svg id="edges" aria-hidden="true"></svg><div id="nodeLayer"></div></div></div>
+<main id="gate" hidden>
+  <canvas id="gateCanvas" class="gate-canvas" aria-hidden="true"></canvas>
+  <div class="gate-veil" aria-hidden="true"></div>
+  <header class="gate-top">
+    <span class="gate-logo"><svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 20L19 4L35 20L19 36Z" stroke="#efc579" stroke-width="2.2"/><path d="M8 20L20 8L32 20L20 32Z" fill="#9f2437"/><path d="M13 20l7-7 7 7-7 7z" fill="#ffdc8e"/><circle cx="4" cy="20" r="3" fill="#ffe1a5"/><circle cx="35" cy="20" r="3" fill="#ffe1a5"/></svg><span>DDHC</span></span>
+    <button type="button" id="gateConfig" class="gate-cfg" title="Configurações" aria-label="Configurações"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg></button>
+    <div class="lang-switch" role="group" aria-label="Idioma">
+      <button type="button" data-lang="pt" class="on" aria-pressed="true">Português</button>
+      <button type="button" data-lang="es" aria-pressed="false">Español</button>
+    </div>
+  </header>
+  <section class="gate-center">
+    <div class="gate-emblem" aria-hidden="true"><svg viewBox="0 0 320 184" fill="none" stroke="#e5b660"><defs><linearGradient id="gLeaf" x2="0.8" y2="1"><stop stop-color="#ffe7aa"/><stop offset=".65" stop-color="#dd9d41"/><stop offset="1" stop-color="#8e4826"/></linearGradient><linearGradient id="gRuby" x2=".4" y2="1"><stop stop-color="#ff886d"/><stop offset=".4" stop-color="#d13245"/><stop offset="1" stop-color="#6e0a20"/></linearGradient></defs><g stroke-width=".8" opacity=".55"><circle cx="160" cy="92" r="66"/><circle cx="160" cy="92" r="54" stroke-dasharray="2 5"/><path d="M20 92H300M160 2V182" opacity=".4"/><path d="M84 92L160 16L236 92L160 168Z" opacity=".5"/><ellipse cx="160" cy="92" rx="128" ry="33" transform="rotate(-16 160 92)" opacity=".8"/><ellipse cx="160" cy="92" rx="109" ry="26" transform="rotate(21 160 92)" stroke="#d0414d"/></g><path d="M160 46L197 92L160 138L123 92Z" stroke="url(#gLeaf)" stroke-width="1.5" fill="#180f10"/><path d="M160 55L187 92L160 129L133 92Z" fill="url(#gRuby)"/><path d="M160 55L160 129L133 92Z" fill="#490c1d" opacity=".5"/><path d="M160 64Q163 89 182 92Q163 95 160 120Q157 95 138 92Q157 89 160 64" fill="url(#gLeaf)"/><g fill="#ffd583"><circle cx="84" cy="92" r="3"/><circle cx="236" cy="92" r="3"/><circle cx="160" cy="16" r="2"/><circle cx="160" cy="168" r="2"/><circle cx="37" cy="127" r="3"/><circle cx="283" cy="57" r="3"/></g></svg></div>
+    <h1 class="gate-brand" aria-label="DDHC"><span>D</span><span>D</span><span>H</span><span>C</span></h1>
+    <p class="gate-tag" id="gateTag">Estúdio de criação de histórias</p>
+    <p class="gate-sub" id="gateSub">Um lugar para transformar ideias em universos.</p>
+    <button type="button" id="gateStart" class="gate-btn" aria-label="Iniciar"><span class="gate-btn-ink" id="gateStartText">Iniciar</span></button>
+    <p class="gate-foot" id="gateFoot">Seus dados ficam neste navegador.</p>
+  </section>
+</main>
+<section id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="intro-card">
+    <span class="intro-kicker" id="introKicker">DDHC · Como funciona</span>
+    <h2 id="introTitle">Da ideia à história, em quatro passos</h2>
+    <ol class="intro-steps">
+      <li><span class="intro-n">1</span><div><b id="introS1t">Cole a ideia</b><p id="introS1p">Escreva em frases soltas o que você já imaginou. O DDHC lê o texto e propõe fichas — nada entra no fluxo sem você confirmar.</p></div></li>
+      <li><span class="intro-n">2</span><div><b id="introS2t">Dê corpo ao universo</b><p id="introS2p">Personagens, cenários, objetos e conflitos viram blocos. Arraste para mover, use a roda para aproximar e puxe a bolinha lateral para conectar um ao outro.</p></div></li>
+      <li><span class="intro-n">3</span><div><b id="introS3t">Escreva o manuscrito</b><p id="introS3p">A tecla E abre a escrita em primeiro plano. As fichas encontram as peças da história enquanto você escreve.</p></div></li>
+      <li><span class="intro-n">4</span><div><b id="introS4t">Tudo fica neste navegador</b><p id="introS4p">Salvamento automático, mídias e backups. Nada sai do dispositivo sem você pedir.</p></div></li>
+    </ol>
+    <button type="button" id="introOk" class="gate-btn intro-ok"><span class="gate-btn-ink" id="introOkText">Entendi</span></button>
+    <p class="intro-foot" id="introFoot">Você pode rever estes passos em Configurações.</p>
+  </div>
+</section>
+<main id="welcome" hidden>
+  <div class="inicio">
+    <p class="inicio-rotulo" id="welcomeRotulo">Projeto</p>
+    <h2 id="welcomeProject">Novo universo</h2>
+    <div class="startActions">
+      <button id="startWrite" class="primarybtn">Quero escrever agora</button>
+      <button id="startIdea" class="softbtn">Interpretar uma ideia</button>
+      <button id="startPerson" class="softbtn">Criar personagem</button>
+      <button id="startOther" class="softbtn">Outros blocos</button>
+    </div>
+    <button id="startImport" class="inicio-importar">Importar um projeto existente</button>
+  </div>
+</main>
+<div class="brand"><div class="brandlogo"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 20L19 4L35 20L19 36Z" stroke="#efc579" stroke-width="2.2"/><path d="M8 20L20 8L32 20L20 32Z" fill="#9f2437"/><path d="M13 20l7-7 7 7-7 7z" fill="#ffdc8e"/><circle cx="4" cy="20" r="3" fill="#ffe1a5"/><circle cx="35" cy="20" r="3" fill="#ffe1a5"/></svg></div><div><div class="brandtext">DDHC</div><span class="projectsmall" id="projectLabel">Diagram Definite History Creation</span></div></div>
+<div class="utility"><button id="fitButton" title="Enquadrar blocos (F)"></button><button id="configButton" title="Configurações" aria-label="Configurações"></button><button id="menuButton" title="Projeto e preferências"></button></div>
+<div class="quickdock"><button id="writeButton" title="Escrever (E)"></button><button id="newButton" title="Novo bloco (N)"></button><button id="assistButton" title="Coautor (A)"></button></div>
+<div class="timeline" id="timeline"><div class="timeline-head" role="button" tabindex="0" id="timelineHead"></div><div class="timeline-track" id="timelineTrack"></div></div>
+<div class="chrono-preview" id="chronoPreview" role="status" aria-live="polite"></div>
+<div class="mediaViewer hidden" id="mediaViewer" role="dialog" aria-label="Visualização de mídia em alta definição"><div class="mediaViewer-head"><span id="viewerTitle">Mídia</span><div id="viewTools"></div><button type="button" id="viewerClose" aria-label="Fechar visualizador">×</button></div><div id="viewerContent" class="mediaViewer-content"></div><div class="mediaViewer-footer" id="viewerFooter">Arquivo original · sem redução de resolução</div></div>
+<div class="context hidden" id="context"></div>
+<div id="inspector" class="side hidden"><div class="side-head"><div class="side-icon" id="sideIcon"></div><div><div class="side-label" id="sideLabel">PERSONAGEM</div><div class="side-title" id="sideTitle">Detalhes</div></div><button class="close" aria-label="Fechar ficha" id="sideClose" title="Fechar"></button></div><div id="sideBody" class="side-body"></div><div class="side-foot" id="sideFoot"></div></div>
+<div class="writer hidden" id="writer" role="region" aria-label="Modo de escrita">
+  <header class="mcnt-top">
+    <span class="mcnt-title">Manuscrito</span>
+    <span class="mcnt-count" id="wordCount" aria-live="off">0 palavras</span>
+    <span class="mcnt-spacer"></span>
+    <button id="mcntPanelToggle" class="mcnt-pill" aria-pressed="true" title="Mostrar ou ocultar o painel editorial">Painel</button>
+    <button id="writerClose" class="close mcnt-back" aria-label="Voltar ao diagrama" title="Voltar ao diagrama (Esc)"></button>
+  </header>
+  <div class="mcnt-body" id="mcntBody">
+    <div class="mcnt-main" id="mcntMain">
+      <div class="mcnt-col">
+        <div class="mcnt-wrap">
+          <div class="mcnt-hl" id="mcntHl" aria-hidden="true"><div class="mcnt-hl-in" id="mcntHlIn"></div></div>
+          <textarea id="manuscript" spellcheck="true" autocapitalize="sentences" aria-label="Texto do manuscrito" placeholder="Comece pelo que você imaginou. Escreva livremente."></textarea>
+        </div>
+      </div>
+    </div>
+    <aside class="mcnt-panel" id="mcntPanel" aria-label="Painel editorial">
+      <div class="mcnt-panel-head">
+        <b>Painel editorial</b>
+        <span class="mcnt-status" id="mcntStatus">Análise local</span>
+        <button id="mcntPanelHide" class="mcnt-x" aria-label="Ocultar painel" title="Ocultar painel">×</button>
+      </div>
+      <div class="mcnt-panel-body" id="mcntPanelBody"></div>
+      <div class="mcnt-panel-foot">
+        <button id="mcntAiReview" class="softbtn mcnt-ai">Revisar seleção com Gemini</button>
+        <button id="mcntScene" class="softbtn mcnt-ai">Analisar cena</button>
+        <div class="mcnt-more">
+          <button id="ideaFromText" class="softbtn">Ideia + mídias</button>
+          <button id="inspectText" class="softbtn">Examinar</button>
+          <button id="organizeText" class="softbtn">Organizar no fluxo</button>
+        </div>
+      </div>
+    </aside>
+    <button id="mcntMobileBtn" class="mcnt-mobile-btn" aria-label="Abrir painel editorial" aria-expanded="false">Painel</button>
+  </div>
+</div>
+<div id="mcntIa" class="mcnt-ia hidden" role="dialog" aria-modal="true" aria-labelledby="mcntIaTitle">
+  <div class="mcnt-ia-card">
+    <div class="mcnt-ia-head"><h3 id="mcntIaTitle">Revisar seleção com Gemini</h3><button id="mcntIaClose" class="mcnt-x" aria-label="Fechar revisão">×</button></div>
+    <div class="mcnt-ia-body" id="mcntIaBody"></div>
+  </div>
+</div>
+<div class="analysis hidden" id="analysis"><div class="writer-header"><div style="flex:1"><b>Coautor DDHC</b><small id="analysisSubtitle">Análise estrutural da sua narrativa</small></div><button class="close" aria-label="Fechar coautor" id="analysisClose"></button></div><div class="analysis-log" id="analysisLog"></div><div class="analysis-action"><button data-ask="Resumo da história">Resumo</button><button data-ask="Personagens e relações">Personagens</button><button data-ask="Inconsistências">Inconsistências</button><button data-ask="Linha do tempo">Cronologia</button></div><form class="analysis-foot" id="chatForm"><input id="chatInput" class="f-input" placeholder="Pergunte sobre o seu universo..."><button class="primarybtn">Enviar</button></form></div>
+<div class="shade hidden" id="shade"></div><div class="modal hidden" id="modal"></div><div id="toast" class="toast hidden"></div><div id="ghostTip" class="ghostTip"></div><div id="modeBanner" class="mode-banner">Escolha o bloco de destino da conexão · Esc cancela</div>
+<input type="file" id="mediaFile" multiple accept="image/*,video/*,audio/*,.pdf" style="display:none"><input type="file" id="importFile" accept="application/json,.json,.ddhc" style="display:none">
+<script>
+/* CODIGO */
+</script></body></html>
+

@@ -1,0 +1,87 @@
+#idea{width:min(1070px,calc(100vw - 32px));max-width:none;height:min(805px,calc(100dvh - 36px));max-height:none;background:linear-gradient(125deg,#21191c,#141215 50%,#171416);border:1px solid #bd985c5c;color:#f3ebde;border-radius:22px;padding:0;box-shadow:0 25px 110px #000a;overflow:hidden}
+#idea[open]{display:flex;flex-direction:column;animation:viewerFade .22s both}
+#idea::backdrop{background:#070609cc;backdrop-filter:blur(8px)}
+#idea header,#idea footer,.lineIdea,#resultHeader,.paletteLine{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#idea header,#idea footer{padding:18px 25px;border-bottom:1px solid var(--wire);flex:none}
+#idea h2{margin:4px 0 0;font:normal 32px/1.2 Georgia,serif;letter-spacing:-1px}
+#idea .kicker{font-size:9px}
+#idea footer{border:0;border-top:1px solid var(--wire);padding-block:13px;background:#181416}
+#idea footer small,.sourceCard small,#idea small,#authBox small{font-size:11.5px;line-height:1.5;color:#c0aea3}
+#idea footer button{flex:none}
+.ideaBody{display:grid;min-height:0;flex:1;grid-template-columns:39% 61%}
+.ideaInput,.ideaResults{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#624f44 transparent;overscroll-behavior:contain;padding:20px 25px}
+.ideaInput{border-right:1px solid var(--wire)}
+.ideaResults{background:#09080b44}
+.lineIdea label,#resultHeader b{font-size:13px;font-weight:600}
+#example,.proposal button,#makeFlow,.sourceCard button{font-size:12px;color:var(--brass);padding:6px 4px}
+#example:hover,#makeFlow:hover,.proposal button:hover{text-decoration:underline}
+#ideaText{width:100%;resize:vertical;min-height:110px;height:clamp(146px,24vh,230px);line-height:1.65;font-size:14px;padding:13px 14px;border-radius:12px;border:1px solid #dfbc842e;background:#100e10;color:var(--paper);margin:10px 0}
+#addIdeaMedia{display:flex;justify-content:center;align-items:center;width:100%;gap:10px;padding:13px;color:var(--brass);font-weight:550;font-size:12px;background:#ad704312;border:1px dashed #cea66755;border-radius:10px}
+#addIdeaMedia:hover{background:#e6b35918}
+#idea .engineLine{margin-top:18px}
+.engineLine select{width:auto;max-width:75%;font-size:12px;height:36px}
+#ideaAuth,#authBox{margin:10px 0}
+#ideaAuth small,#authBox small{display:block;margin:7px 0}
+#idea a,#authBox a{color:#ffce75}
+#scope,#issue{font-size:12px;line-height:1.52;color:#bbaea4;margin:12px 0}
+#issue{color:#ffc497}
+#interpret{width:100%;padding:13px;font-size:13px}
+#idea .primarybtn:disabled{cursor:default}
+#mapPreview{display:grid;align-items:center;border:1px solid #d7b37126;border-radius:14px;background:radial-gradient(#e3c38016 .8px,transparent 1px) center/19px 19px,#0e0d10;padding:10px;max-height:min(330px,45vh);overflow:auto;scrollbar-width:thin}
+#mapPreview svg{width:100%;height:auto;min-width:355px}
+#mapPreview path{stroke-dasharray:6 4;animation:storyFlow 1.2s linear infinite;opacity:.95}
+@keyframes storyFlow{to{stroke-dashoffset:-20}}
+#resultHeader:not(:empty){margin:5px 0 14px}
+#resultHeader span{font-size:11px;color:var(--brass)}
+.placeholderIdea{min-height:230px;display:grid;justify-items:center;align-content:center;gap:10px;text-align:center;margin:auto;max-width:290px}
+.placeholderIdea svg{height:36px!important;min-width:0!important;width:36px!important;color:#b5915e}
+.placeholderIdea b{font-size:16px}
+.placeholderIdea p{margin:0;line-height:1.6;color:var(--dull);font-size:12px}
+#reviews h3{font-size:11px;text-transform:uppercase;color:var(--brass);letter-spacing:1px;margin:20px 0 11px}
+.proposal{border-radius:9px;border:1px solid var(--wire);background:#211d20;margin-bottom:7px}
+.proposal>div{display:flex;gap:10px;align-items:center;padding:4px 10px}
+.proposal:has([data-on]:not(:checked)){opacity:.62}
+#idea input[type=checkbox]{accent-color:#e5b864;width:15px;height:15px;flex:none;cursor:pointer}
+.proposal>div span{color:var(--accent)}
+.cTitle{width:100%;min-width:0;background:transparent;border:0;font-size:12px;padding:8px 0;font-weight:550;text-overflow:ellipsis}
+.proposal section{padding:5px 15px 12px}
+.proposal label,#planMedia label{margin:9px 0 0;font-size:11.5px;color:var(--dull);display:block;overflow-wrap:anywhere}
+.proposal .f-input,.proposal .f-area,.proposal .f-select,#planMedia .f-select{margin-top:4px}
+#planLinks label{display:flex;align-items:center;gap:8px;color:#e7dacc;font-size:12px;line-height:1.6;margin:6px 0}
+#planLinks em{color:var(--brass);font-style:normal;margin:0 5px}
+#planLinks span{min-width:0;overflow-wrap:anywhere}
+.sourceCard{margin-bottom:12px;background:#100f11;border-radius:10px;padding:12px}
+.sourceCard b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px}
+.sourceCard img,.filmPreview{width:100%;max-height:260px;object-fit:contain}
+.paletteLine{justify-content:flex-start;margin:7px 0;gap:4px}
+.paletteLine i{height:12px;min-width:29px;border-radius:4px;border:1px solid #ffffff20}
+#makeFlow{margin-top:8px;display:block;width:100%;text-align:left}
+.startActions{flex-wrap:wrap}
+@media(max-width:780px){
+ #idea{width:calc(100vw - 14px);height:calc(100dvh - 14px);border-radius:16px}
+ #idea header,#idea footer{padding:11px 14px}
+ #idea h2{font-size:25px}
+ .ideaBody{display:block;overflow:auto;scrollbar-width:thin}
+ .ideaInput,.ideaResults{overflow:visible;padding:13px 15px}
+ .ideaInput{border-right:0;border-bottom:1px solid var(--wire)}
+ #ideaText{height:135px}
+ #mapPreview svg{min-width:300px}
+ .proposal>div{gap:6px;padding:5px}
+ #idea footer small{font-size:10px}
+ .startActions{max-width:450px;margin:auto}
+ .startActions button{padding:0 11px;font-size:11.5px}
+}
+@media(max-width:465px){.startActions{max-width:310px}.startActions #startIdea{width:88%}.orbit{max-height:20dvh;max-width:33dvh}#welcome p{font-size:12px;margin-bottom:16px}}
+@media(max-height:500px){#idea header .kicker{display:none}#idea h2{font-size:20px}.startActions{max-width:none}.startActions #startIdea{width:auto}}
+
+
+.googleChoice{display:grid;gap:9px;padding:14px;background:#151114;border:1px solid #bd904555;border-radius:12px;margin:12px 0}
+.googleChoice label{font-size:12px;line-height:1.6;color:#f3d49c}
+.googleChoice label input{vertical-align:middle}
+.googleChoice a{font-size:12px;text-align:center;padding:4px}
+.googleChoice button{min-height:36px}
+.googleChoice textarea{resize:vertical}
+.googleChoice #transferState:empty{display:none}
+.googleChoice b{color:#f7d49b;font-size:13px}
+#ideaEngine{max-width:74%}
+
