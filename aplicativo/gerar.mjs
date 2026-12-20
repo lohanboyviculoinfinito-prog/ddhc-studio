@@ -2,7 +2,9 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 const read=name=>readFileSync(new URL('src/'+name,import.meta.url),'utf8');
+const existe=name=>{try{readFileSync(new URL(name,import.meta.url));return true}catch{return false}};
 let css=['base','studio','ideia','inicio','escrita','temas','gate','protagonista'].map(f=>read(f+'.css')).join('\n');
+if(existe('src/antitrope.css'))css+='\n'+read('antitrope.css');
 // Bloco do dicionário pt-BR (AFF sem REP + DIC), compactado em gzip/base64.
 function blocoDicionario(){
  try{
@@ -13,8 +15,7 @@ function blocoDicionario(){
  }catch(e){console.warn('Dicionário ausente: revisão ortográfica ficará indisponível.',e.message);return ''}
 }
 const dicB64=blocoDicionario();
-const existe=name=>{try{readFileSync(new URL(name,import.meta.url));return true}catch{return false}};
-let js=['editor','dados','ortografia','analise','galeria','visualizador','coautor','visao','narrativa','ideia','gemini','escrita','config','sync','extras','gate','inicio']
+let js=['antitrope','editor','dados','ortografia','analise','galeria','visualizador','coautor','visao','narrativa','ideia','gemini','escrita','config','sync','extras','gate','inicio']
  .filter(f=>f!=='sync'||existe('src/sync.js'))
  .map(f=>read(f+'.js')).join('\n')
  .replace('"@@DICIONARIO_PTBR_B64@@"',()=>JSON.stringify(dicB64));
