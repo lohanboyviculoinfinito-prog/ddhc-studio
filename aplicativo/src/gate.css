@@ -1,0 +1,79 @@
+/* DDHC Studio · abertura cinematográfica: canvas + Motion (embutido) */
+#gate{position:fixed;inset:0;z-index:75;overflow:hidden;background:#050506;color:var(--gate-ink);isolation:isolate}
+#gate[hidden]{display:none}
+#gate.gate-saiu{pointer-events:none}
+.gate-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gate-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 52% at 50% 48%,#050506cc 0%,#05050699 34%,#0505064d 58%,transparent 80%)}
+.gate-top{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:clamp(14px,2.6vh,26px) clamp(14px,3vw,34px)}
+.gate-logo{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:700;letter-spacing:.32em;color:#f3dfbc;text-shadow:0 0 24px #eac27a44;flex:none}
+.gate-logo svg{filter:drop-shadow(0 0 10px #eac27a55);flex:none}
+.gate-top .lang-switch{margin-left:auto}
+.lang-switch{display:inline-flex;align-items:center;gap:3px;border:1px solid #ffffff14;border-radius:999px;padding:3px;background:#0a090ab0;backdrop-filter:blur(10px);flex:none}
+.lang-switch button{color:#9c8e7d;padding:5px 10px;border-radius:999px;font-size:11.5px;letter-spacing:.02em;transition:color .18s,background .18s,transform .18s;white-space:nowrap}
+.lang-switch button:hover{color:#f5e1bd;transform:translateY(-1px)}
+.lang-switch button.on{color:#211407;background:linear-gradient(135deg,#f5d694,#d6a04e);font-weight:650}
+.gate-cfg{color:#cdb486;width:30px;height:30px;border-radius:50%;border:1px solid #eac27a33;display:grid;place-items:center;background:#0a090ab0;backdrop-filter:blur(10px);transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s;flex:none}
+.gate-cfg:hover{transform:rotate(60deg) scale(1.1);color:#fff;background:#eac27a22;border-color:#eac27a88}
+.gate-center{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 18px 46px;pointer-events:none}
+.gate-center>*{pointer-events:auto}
+.gate-emblem{width:clamp(112px,17vh,172px);margin:0 auto 2px;filter:drop-shadow(0 0 26px #eac27a2e)}
+.gate-emblem svg{width:100%;height:auto;overflow:visible;display:block}
+.gate-brand{display:flex;gap:.015em;margin:0;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:400;font-size:clamp(58px,11.5vw,138px);line-height:1;letter-spacing:-.015em;color:#fdf3e1}
+.gate-brand span{display:inline-block;background:linear-gradient(180deg,#fff8ea 0%,#f6dcab 42%,#c8953e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 70px #eac27a26;padding:0 .01em}
+.gate-tag{margin:16px 0 0;font-size:clamp(11.5px,1.15vw,14px);letter-spacing:.4em;text-transform:uppercase;color:#e6c98f;font-weight:500;text-indent:.4em}
+.gate-sub{margin:12px 0 0;font-size:clamp(13px,1.1vw,15px);color:#bba994;max-width:44ch;line-height:1.65}
+.gate-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:214px;min-height:56px;padding:0 40px;margin-top:32px;border-radius:999px;font-size:13.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#221407;background:linear-gradient(135deg,#ffe9b5 0%,#f1c574 42%,#cc9640 100%);box-shadow:0 1px 0 #fff8e0b3 inset,0 -2px 0 #8d5c1f66 inset,0 16px 44px #c98a2a3d,0 0 0 1px #f7d59466;overflow:hidden;isolation:isolate;white-space:nowrap}
+.gate-btn::before{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;z-index:0;background:linear-gradient(100deg,transparent,#ffffff7a 45%,#ffffff26 55%,transparent);animation:btnSheen 4.6s ease-in-out 1.6s infinite;pointer-events:none}
+.gate-btn-ink{position:relative;z-index:1;display:inline-block}
+@keyframes btnSheen{0%,55%{left:-80%}85%,100%{left:130%}}
+.gate-foot{position:absolute;bottom:clamp(12px,2.4vh,22px);left:0;right:0;text-align:center;font-size:11px;color:#81756a;letter-spacing:.02em;pointer-events:none!important}
+
+/* Apresentação */
+#intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;background:#040405d4;backdrop-filter:blur(8px)}
+#intro[hidden]{display:none!important}
+.intro-card{width:min(640px,100%);max-height:calc(100dvh - 30px);overflow:auto;background:linear-gradient(160deg,#1f1a1c,#111011 80%);border:1px solid #eac27a45;border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 46px 130px #000f,0 0 0 1px #ffffff0a inset,0 -30px 80px #eac27a08 inset;will-change:transform,opacity}
+.intro-kicker{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#d2ad6f;font-weight:650}
+.intro-card h2{margin:8px 0 18px;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:400;font-size:clamp(24px,3.4vw,35px);line-height:1.12;letter-spacing:-.01em;color:#fdf2df}
+.intro-steps{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:13px}
+.intro-steps li{display:flex;gap:14px;align-items:flex-start;padding:13px 14px;border-radius:15px;background:#ffffff06;border:1px solid #ffffff11}
+.intro-n{flex:none;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#f3d28f;border:1px solid #eac27a66;background:#eac27a12;box-shadow:0 0 16px #eac27a22}
+.intro-steps b{display:block;font-size:13.5px;color:#f4e5cb;margin-bottom:3px;font-weight:620}
+.intro-steps p{margin:0;font-size:12.5px;line-height:1.6;color:#b9aa96}
+.intro-actions{display:flex;justify-content:center;margin-top:4px}
+.intro-ok{margin-top:0;min-width:190px;min-height:50px}
+.intro-foot{margin:14px 0 0;text-align:center;font-size:11px;color:#87796a}
+
+/* Tela de projeto */
+#welcome{position:fixed;inset:0;z-index:70;overflow:auto;display:block;text-align:left;pointer-events:none;padding:0;width:auto;max-width:none;transform:none;top:0;left:0}
+#welcome[hidden]{display:none}
+#welcome .inicio{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 18px;pointer-events:auto;position:relative;background:#050506;background-image:radial-gradient(ellipse 80% 62% at 50% 42%,#141013 0%,#09080a 60%,#050506 100%)}
+#welcome .inicio-rotulo{margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#c9a86c;font-weight:600}
+#welcome h2{margin:10px 0 6px;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:400;font-size:clamp(36px,6vw,74px);line-height:1.04;letter-spacing:-.03em;color:#fdf3e1;overflow-wrap:anywhere;max-width:16ch}
+#welcome .startActions{margin-top:28px;gap:10px;justify-content:center;display:flex;flex-wrap:wrap}
+#welcome .startActions button{min-height:46px;padding:0 20px;font-size:13px;border-radius:12px}
+#welcome #startWrite{font-weight:700;min-width:210px}
+#welcome .inicio-importar{margin-top:14px;color:#b9a895;font-size:12px;padding:8px 10px;border-radius:8px;transition:color .18s}
+#welcome .inicio-importar:hover{color:#f3c777}
+body.inicio-ativo #board,body.inicio-ativo .brand,body.inicio-ativo .utility,body.inicio-ativo .quickdock,body.inicio-ativo .timeline{display:none}
+body:has(#writer.mcnt-open) #welcome{display:none}
+
+@media(max-width:430px){
+ .gate-top{gap:6px;padding:12px}
+ .gate-logo{font-size:13px;letter-spacing:.22em;gap:7px}
+ .gate-logo svg{width:22px;height:22px}
+ .gate-top #gateConfig{width:28px;height:28px}
+ .lang-switch{padding:2px;gap:1px}
+ .lang-switch button{padding:4px 8px;font-size:11px}
+ .gate-tag{letter-spacing:.24em;font-size:11.5px;text-indent:.24em}
+ .gate-sub{font-size:12.5px;padding:0 8px}
+ .gate-btn{min-height:50px;min-width:184px;margin-top:24px}
+ .gate-emblem{width:clamp(100px,15vh,140px)}
+}
+@media(max-height:640px){
+ .gate-emblem{width:clamp(80px,13vh,124px)}
+ .gate-brand{font-size:clamp(46px,8vw,78px)}
+ .gate-sub{display:none}
+ .gate-btn{margin-top:20px;min-height:46px}
+ .intro-steps{gap:8px}
+ .intro-steps li{padding:9px 10px}
+}
